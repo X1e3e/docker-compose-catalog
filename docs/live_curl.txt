@@ -1,0 +1,24 @@
+$ curl -s http://localhost:8000/health
+{"status":"ok","postgres":"ok","redis":"ok"}
+
+$ curl -s http://localhost:8000/products/1   # 1-й запрос (postgres)
+{"id":1,"name":"Термокружка «Север»","description":"Стальная термокружка 350 мл с вакуумной изоляцией","price":250.0,"currency":"RUB","updated_at":"2026-12-23T23:05:03.830879+00:00","source":"postgres"}
+
+$ curl -s http://localhost:8000/products/1   # 2-й запрос (redis)
+{"id":1,"name":"Термокружка «Север»","description":"Стальная термокружка 350 мл с вакуумной изоляцией","price":250.0,"currency":"RUB","updated_at":"2026-12-23T23:05:03.830879+00:00","source":"redis"}
+
+$ curl -s -X PUT http://localhost:8000/products/1/price -H 'Content-Type: application/json' -d '{"price": 280}'
+{"id":1,"name":"Термокружка «Север»","description":"Стальная термокружка 350 мл с вакуумной изоляцией","price":280.0,"currency":"RUB","updated_at":"2026-12-23T23:05:23.793336+00:00","source":"postgres"}
+
+$ curl -s http://localhost:8000/products/1   # после обновления (postgres)
+{"id":1,"name":"Термокружка «Север»","description":"Стальная термокружка 350 мл с вакуумной изоляцией","price":280.0,"currency":"RUB","updated_at":"2026-12-23T23:05:23.793336+00:00","source":"postgres"}
+
+$ curl -s http://localhost:8000/products/1   # повторно (redis)
+{"id":1,"name":"Термокружка «Север»","description":"Стальная термокружка 350 мл с вакуумной изоляцией","price":280.0,"currency":"RUB","updated_at":"2026-12-23T23:05:23.793336+00:00","source":"redis"}
+
+$ # Пересоздание контейнеров (том postgres_data сохранён)
+$ curl -s http://localhost:8000/products/1
+{"id":1,"name":"Термокружка «Север»","description":"Стальная термокружка 350 мл с вакуумной изоляцией","price":280.0,"currency":"RUB","updated_at":"2026-12-23T23:05:23.793336+00:00","source":"postgres"}
+
+$ docker stop catalog-redis && curl -s http://localhost:8000/products/1
+{"id":1,"name":"Термокружка «Север»","description":"Стальная термокружка 350 мл с вакуумной изоляцией","price":280.0,"currency":"RUB","updated_at":"2026-12-23T23:05:23.793336+00:00","source":"postgres"}

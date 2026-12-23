@@ -1,11 +1,12 @@
-2026-12-24 02:01:32,512 | INFO | catalog-api | cache_set | product_id=1 ttl=300s
-2026-12-24 02:01:32,512 | INFO | catalog-api | product_get | product_id=1 price=250.0 RUB source=postgres
-2026-12-24 02:01:32,512 | INFO | catalog-api | product_get | product_id=1 price=250.0 RUB source=redis
-2026-12-24 02:01:32,512 | INFO | catalog-api | cache_invalidate | product_id=1 deleted=1
-2026-12-24 02:01:32,512 | INFO | catalog-api | product_update | product_id=1 new_price=280.0 RUB source=postgres
-2026-12-24 02:01:32,512 | INFO | catalog-api | cache_set | product_id=1 ttl=300s
-2026-12-24 02:01:32,512 | INFO | catalog-api | product_get | product_id=1 price=280.0 RUB source=postgres
-2026-12-24 02:01:32,512 | INFO | catalog-api | product_get | product_id=1 price=280.0 RUB source=redis
-2026-12-24 02:01:32,512 | WARNING | catalog-api | cache_error | product_id=1 action=get error=Connection refused fallback=postgres
-2026-12-24 02:01:32,512 | WARNING | catalog-api | cache_error | product_id=1 action=set error=Connection refused
-2026-12-24 02:01:32,512 | INFO | catalog-api | product_get | product_id=1 price=280.0 RUB source=postgres
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+2026-12-23 23:05:30,934 | INFO | catalog-api | startup | Инициализация схемы и тестовых данных PostgreSQL
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-23 23:05:34,512 | INFO | catalog-api | cache_set | product_id=1 ttl=300s
+2026-12-23 23:05:34,512 | INFO | catalog-api | product_get | product_id=1 price=280.0 RUB source=postgres
+INFO:     172.18.0.1:34578 - "GET /products/1 HTTP/1.1" 200 OK
+2026-12-23 23:05:35,099 | WARNING | catalog-api | cache_error | product_id=1 action=get error=Connection closed by server. fallback=postgres
+2026-12-23 23:05:35,437 | WARNING | catalog-api | cache_error | product_id=1 action=set error=Connection closed by server.
+2026-12-23 23:05:35,437 | INFO | catalog-api | product_get | product_id=1 price=280.0 RUB source=postgres
+INFO:     172.18.0.1:34592 - "GET /products/1 HTTP/1.1" 200 OK
