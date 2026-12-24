@@ -26,8 +26,8 @@
 
 #set par(
   justify: true,
-  leading: 1.0em,
-  spacing: 0.7em,
+  leading: 0.88em,
+  spacing: 0.6em,
   first-line-indent: (amount: 1.25cm, all: true),
 )
 
@@ -98,7 +98,7 @@
 
 #set table(
   stroke: 0.5pt + black,
-  inset: (x: 5pt, y: 4pt),
+  inset: (x: 4pt, y: 3pt),
 )
 
 // ==================== ТИТУЛЬНЫЙ ЛИСТ ====================
@@ -150,7 +150,7 @@
 ]
 
 // ==================== СОДЕРЖАНИЕ ====================
-#set par(justify: true, leading: 1.0em, first-line-indent: (amount: 1.25cm, all: true))
+#set par(justify: true, leading: 0.83em, first-line-indent: (amount: 1.25cm, all: true))
 #heading(level: 1, outlined: false)[СОДЕРЖАНИЕ]
 
 #show outline.entry: it => {
@@ -290,7 +290,8 @@ docker compose logs app
   caption: [Журнал работы приложения catalog-app (docker logs)],
 )
 
-Текстовый вывод журнала `docker logs catalog-app`:
+#pagebreak()
+#text(weight: "bold")[Текстовый вывод журнала `docker logs catalog-app`:]
 
 #raw(read("sample_log.txt"), block: true, lang: "text")
 
